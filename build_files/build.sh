@@ -60,8 +60,9 @@ echo "::endgroup::"
 # fi
 # echo "::endgroup::"
 
-# Installing URL sourced packages
-dnf5 -y install https://schizo.cooking/resources/packages/zedless-1.4.4.rpm
+# Zedless 1.4.4 requires FFmpeg 8 (libavcodec.so.62 / libavutil.so.60),
+# which is not available in the Bluefin stable base image. Do not install
+# the RPM until a build compatible with the base image is available.
 
 #### Example for enabling a System Unit File
 
