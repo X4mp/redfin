@@ -27,6 +27,10 @@ else
 fi
 echo "::endgroup::"
 
+echo "::group:: Enable Gram Repository"
+dnf5 -y config-manager addrepo --from-repofile="https://codeberg.org/api/packages/GramEditor/rpm.repo"
+echo "::endgroup::"
+
 echo "::group:: Install Packages"
 readarray -t INCLUDED_PACKAGES < <(jq -r "[(.all | (select(.packages != null).packages)[])] \
                     | sort | unique[]" /tmp/packages.json)
@@ -59,10 +63,6 @@ echo "::endgroup::"
 #     echo "No brew packages to install."
 # fi
 # echo "::endgroup::"
-
-# Zedless 1.4.4 requires FFmpeg 8 (libavcodec.so.62 / libavutil.so.60),
-# which is not available in the Bluefin stable base image. Do not install
-# the RPM until a build compatible with the base image is available.
 
 #### Example for enabling a System Unit File
 
