@@ -10,7 +10,7 @@ Packages to be added to the base image can be configured via `packages.json`. Th
 
 Installation will use `build_files/build.sh` to parse `packages.json` and enable the packages before installing the packages.
 
-Zedless is currently not installed in the image: the available 1.4.4 RPM requires FFmpeg 8 libraries (`libavcodec.so.62` and `libavutil.so.60`) that Bluefin stable does not provide. Re-enable it only when a compatible RPM or matching dependencies are available.
+Gram is installed from the [GramEditor Codeberg RPM repository](https://codeberg.org/api/packages/GramEditor/rpm.repo) instead of Zedless. The repository is added during the image build and uses its published GPG key.
 
 # Justfile Documentation
 
